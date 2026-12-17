@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Workspace Saver</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Tab Workspaces</h1>
+        <p id="tab-count" class="subtitle">Loading open tabs...</p>
+      </div>
+      <div class="header-badge" title="Free tier usage">
+        <span id="session-count-text">0 / 3</span>
+        <div class="mini-progress">
+          <div id="mini-progress-bar" class="mini-progress-bar"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="save-box">
+      <input type="text" id="workspace-name" placeholder="Workspace name (e.g. Work, Research)" maxlength="40" />
+
+      <div class="color-picker-row">
+        <span class="color-label">Tag color:</span>
+        <div class="color-dots" id="color-dots">
+          <button type="button" class="color-dot active" data-color="#3b82f6" style="background:#3b82f6" title="Blue"></button>
+          <button type="button" class="color-dot" data-color="#10b981" style="background:#10b981" title="Green"></button>
+          <button type="button" class="color-dot" data-color="#8b5cf6" style="background:#8b5cf6" title="Purple"></button>
+          <button type="button" class="color-dot" data-color="#f59e0b" style="background:#f59e0b" title="Amber"></button>
+          <button type="button" class="color-dot" data-color="#ef4444" style="background:#ef4444" title="Red"></button>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="close-after-save" checked />
+        <span>Close tabs after saving (frees memory)</span>
+      </label>
+
+      <button id="save-btn" class="primary-btn">Save Current Window</button>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="Search workspaces or URLs..." />
+    </div>
+
+    <div id="workspace-list" class="workspace-list">
+      <!-- Saved workspaces render here -->
+    </div>
+
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <span>Free limit reached (3/3).</span>
+      <button id="upgrade-btn" class="upgrade-btn" type="button">Unlock Unlimited</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Saved!</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
